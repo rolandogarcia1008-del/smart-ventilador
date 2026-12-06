@@ -1,0 +1,17 @@
+inherited frmWiFi_NmXhdpiPh: TfrmWiFi_NmXhdpiPh
+  ClientHeight = 780
+  ClientWidth = 400
+  DesignerMasterStyle = 0
+  inherited rectLista: TRectangle
+    inherited ListBox1: TListBox
+      OnItemClick = ListBox1ItemClick
+    end
+  end
+  inherited btnOlvidarESP: TButton
+    OnClick = btnOlvidarESPClick
+  end
+  inherited btnRegresar: TButton
+    OnClick = btnRegresarClick
+    OnDblClick = nil
+  end
+end

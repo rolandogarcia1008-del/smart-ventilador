@@ -1,0 +1,270 @@
+object frmMain: TfrmMain
+  Left = 0
+  Top = 0
+  ClientHeight = 700
+  ClientWidth = 360
+  FormFactor.Width = 360
+  FormFactor.Height = 700
+  FormFactor.Devices = [Desktop]
+  OnActivate = FormActivate
+  OnCreate = FormCreate
+  DesignerMasterStyle = 0
+  object rectFondo: TRectangle
+    Align = Contents
+    Fill.Color = xFFF2F5F9
+    Stroke.Kind = None
+    Size.Width = 360.000000000000000000
+    Size.Height = 700.000000000000000000
+    Size.PlatformDefault = False
+  end
+  object rectHeader: TRectangle
+    Align = Top
+    Fill.Color = xFF0E7C7B
+    Stroke.Kind = None
+    Size.Width = 360.000000000000000000
+    Size.Height = 96.000000000000000000
+    Size.PlatformDefault = False
+    object lblTitulo: TLabel
+      Align = Top
+      Margins.Top = 16.000000000000000000
+      Size.Width = 360.000000000000000000
+      Size.Height = 34.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 24.000000000000000000
+      TextSettings.Font.Style = [fsBold]
+      TextSettings.FontColor = claWhite
+      TextSettings.HorzAlign = Center
+      Text = 'Smart Ventilador'
+      TabOrder = 0
+    end
+    object lblSubtitulo: TLabel
+      Align = Top
+      Size.Width = 360.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.FontColor = xFFCFE8E7
+      TextSettings.HorzAlign = Center
+      Text = 'Control de ventilador ESP32'
+      TabOrder = 1
+    end
+  end
+  object rectEstado: TRectangle
+    Align = Top
+    Margins.Left = 16.000000000000000000
+    Margins.Right = 16.000000000000000000
+    Margins.Top = 12.000000000000000000
+    Margins.Bottom = 6.000000000000000000
+    Fill.Color = xFFFFFFFF
+    Stroke.Kind = None
+    XRadius = 14.000000000000000000
+    YRadius = 14.000000000000000000
+    Size.Width = 360.000000000000000000
+    Size.Height = 152.000000000000000000
+    Size.PlatformDefault = False
+    object lblEstado: TLabel
+      Align = Top
+      Margins.Top = 10.000000000000000000
+      Size.Width = 360.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 22.000000000000000000
+      TextSettings.Font.Style = [fsBold]
+      TextSettings.FontColor = xFF1C2B33
+      TextSettings.HorzAlign = Center
+      Text = 'Estado: --'
+      TabOrder = 2
+    end
+    object lblTemperatura: TLabel
+      Align = Top
+      Size.Width = 360.000000000000000000
+      Size.Height = 26.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 18.000000000000000000
+      TextSettings.FontColor = xFF1C2B33
+      TextSettings.HorzAlign = Center
+      Text = 'Temperatura: -- °C'
+      TabOrder = 3
+    end
+    object lblHora: TLabel
+      Align = Top
+      Size.Width = 360.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 14.000000000000000000
+      TextSettings.FontColor = xFF6B7A85
+      TextSettings.HorzAlign = Center
+      Text = 'Hora: --:--:--'
+      TabOrder = 4
+    end
+    object lblTemporizador: TLabel
+      Align = Top
+      Size.Width = 360.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 14.000000000000000000
+      TextSettings.FontColor = xFF6B7A85
+      TextSettings.HorzAlign = Center
+      Text = 'Temporizador: --'
+      TabOrder = 5
+    end
+    object lblRed: TLabel
+      Align = Top
+      Size.Width = 360.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 14.000000000000000000
+      TextSettings.FontColor = xFF6B7A85
+      TextSettings.HorzAlign = Center
+      Text = 'Red: sin configurar (usa Wi-Fi)'
+      TabOrder = 6
+    end
+  end
+  object layTimer: TLayout
+    Align = Top
+    Margins.Left = 16.000000000000000000
+    Margins.Right = 16.000000000000000000
+    Margins.Top = 6.000000000000000000
+    Margins.Bottom = 6.000000000000000000
+    Size.Width = 328.000000000000000000
+    Size.Height = 56.000000000000000000
+    Size.PlatformDefault = False
+    object lblTimerTitulo: TLabel
+      Align = Left
+      Size.Width = 220.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 15.000000000000000000
+      TextSettings.FontColor = xFF1C2B33
+      TextSettings.HorzAlign = Leading
+      TextSettings.VertAlign = Center
+      Text = 'Temporizador (minutos)'
+      TabOrder = 7
+    end
+    object edtMinutos: TEdit
+      Touch.InteractiveGestures = [LongTap, DoubleTap]
+      Align = Right
+      Margins.Left = 8.000000000000000000
+      Size.Width = 96.000000000000000000
+      Size.Height = 56.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 8
+      TextSettings.Font.Size = 16.000000000000000000
+      TextSettings.HorzAlign = Center
+      TextPrompt = 'Minutos (1 a 1440)'
+    end
+  end
+  object layAcciones: TLayout
+    Align = Top
+    Margins.Left = 16.000000000000000000
+    Margins.Right = 16.000000000000000000
+    Margins.Top = 6.000000000000000000
+    Margins.Bottom = 6.000000000000000000
+    Size.Width = 328.000000000000000000
+    Size.Height = 60.000000000000000000
+    Size.PlatformDefault = False
+    object btnEncender: TButton
+      Align = Left
+      Margins.Right = 6.000000000000000000
+      Size.Width = 160.000000000000000000
+      Size.Height = 60.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 9
+      TextSettings.Font.Size = 17.000000000000000000
+      TextSettings.Font.Style = [fsBold]
+      Text = 'Encender'
+      OnClick = btnEncenderClick
+    end
+    object btnApagar: TButton
+      Align = Client
+      Margins.Left = 6.000000000000000000
+      Size.Width = 156.000000000000000000
+      Size.Height = 60.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 10
+      TextSettings.Font.Size = 17.000000000000000000
+      TextSettings.Font.Style = [fsBold]
+      Text = 'Apagar'
+      OnClick = btnApagarClick
+    end
+  end
+  object btnTemporizador: TButton
+    Align = Top
+    Margins.Left = 16.000000000000000000
+    Margins.Right = 16.000000000000000000
+    Margins.Top = 6.000000000000000000
+    Margins.Bottom = 6.000000000000000000
+    Size.Width = 360.000000000000000000
+    Size.Height = 54.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 11
+    TextSettings.Font.Size = 16.000000000000000000
+    TextSettings.Font.Style = [fsBold]
+    Text = 'Iniciar temporizador'
+    OnClick = btnTemporizadorClick
+  end
+  object btnCancelar: TButton
+    Align = Top
+    Margins.Left = 16.000000000000000000
+    Margins.Right = 16.000000000000000000
+    Margins.Top = 0.000000000000000000
+    Margins.Bottom = 6.000000000000000000
+    Size.Width = 360.000000000000000000
+    Size.Height = 46.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 12
+    TextSettings.Font.Size = 15.000000000000000000
+    Text = 'Cancelar temporizador'
+    OnClick = btnCancelarClick
+  end
+  object btnWiFi: TButton
+    Align = Top
+    Margins.Left = 16.000000000000000000
+    Margins.Right = 16.000000000000000000
+    Margins.Top = 6.000000000000000000
+    Margins.Bottom = 6.000000000000000000
+    Size.Width = 360.000000000000000000
+    Size.Height = 54.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 13
+    TextSettings.Font.Size = 16.000000000000000000
+    TextSettings.Font.Style = [fsBold]
+    Text = 'Wi-Fi / Conexión'
+    OnClick = btnWiFiClick
+  end
+  object btnOlvidar: TButton
+    Align = Top
+    Margins.Left = 16.000000000000000000
+    Margins.Right = 16.000000000000000000
+    Margins.Top = 0.000000000000000000
+    Margins.Bottom = 6.000000000000000000
+    Size.Width = 360.000000000000000000
+    Size.Height = 38.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 14
+    TextSettings.Font.Size = 13.000000000000000000
+    Text = 'Olvidar red guardada'
+    OnClick = btnOlvidarClick
+  end
+  object memLog: TMemo
+    Touch.InteractiveGestures = [Pan, LongTap, DoubleTap]
+    DataDetectorTypes = []
+    Align = Client
+    Margins.Left = 16.000000000000000000
+    Margins.Right = 16.000000000000000000
+    Margins.Top = 6.000000000000000000
+    Margins.Bottom = 16.000000000000000000
+    Size.Width = 328.000000000000000000
+    Size.Height = 42.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 15
+    Viewport.Width = 324.000000000000000000
+    Viewport.Height = 38.000000000000000000
+  end
+  object Timer1: TTimer
+    Interval = 5000
+    OnTimer = Timer1Timer
+    Left = 256
+    Top = 432
+  end
+end

@@ -1,0 +1,261 @@
+object frmWiFi: TfrmWiFi
+  Left = 0
+  Top = 0
+  Caption = 'Conectar Wi-Fi'
+  ClientHeight = 780
+  ClientWidth = 360
+  FormFactor.Width = 360
+  FormFactor.Height = 780
+  FormFactor.Devices = [Desktop]
+  OnCreate = FormCreate
+  OnShow = FormShow
+  DesignerMasterStyle = 0
+  object rectFondo: TRectangle
+    Align = Contents
+    Fill.Color = xFFF2F5F9
+    Stroke.Kind = None
+    Size.Width = 360.000000000000000000
+    Size.Height = 780.000000000000000000
+    Size.PlatformDefault = False
+  end
+  object rectHeader: TRectangle
+    Align = Top
+    Fill.Color = xFF0E7C7B
+    Stroke.Kind = None
+    Size.Width = 360.000000000000000000
+    Size.Height = 88.000000000000000000
+    Size.PlatformDefault = False
+    object lTitulo: TLabel
+      Align = Top
+      Margins.Top = 14.000000000000000000
+      Size.Width = 360.000000000000000000
+      Size.Height = 32.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 21.000000000000000000
+      TextSettings.Font.Style = [fsBold]
+      TextSettings.FontColor = claWhite
+      TextSettings.HorzAlign = Center
+      Text = 'Conectar ESP32 a Wi-Fi'
+      TabOrder = 0
+    end
+    object lblSubtitulo: TLabel
+      Align = Top
+      Size.Width = 360.000000000000000000
+      Size.Height = 22.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.FontColor = xFFCFE8E7
+      TextSettings.HorzAlign = Center
+      Text = 'Conecta el ESP32 a cualquier red Wi-Fi'
+      TabOrder = 1
+    end
+  end
+  object rectPasos: TRectangle
+    Align = Top
+    Margins.Left = 16.000000000000000000
+    Margins.Right = 16.000000000000000000
+    Margins.Top = 12.000000000000000000
+    Margins.Bottom = 6.000000000000000000
+    Fill.Color = xFFFFFFFF
+    Stroke.Kind = None
+    XRadius = 14.000000000000000000
+    YRadius = 14.000000000000000000
+    Size.Width = 360.000000000000000000
+    Size.Height = 80.000000000000000000
+    Size.PlatformDefault = False
+    object lPaso: TLabel
+      Align = Client
+      Margins.Left = 12.000000000000000000
+      Margins.Right = 12.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Bottom = 8.000000000000000000
+      Size.Width = 304.000000000000000000
+      Size.Height = 64.000000000000000000
+      Size.PlatformDefault = False
+      TextSettings.Font.Size = 13.000000000000000000
+      TextSettings.FontColor = xFF1C2B33
+      TextSettings.WordWrap = True
+      Text = '1) Abre ajustes Wi-Fi y conéctate a ESP32-Ventilador.  2) Busca redes y toca tu red.  3) Escribe la clave, pulsa CONECTAR y cambia el teléfono a esa red.'
+      TabOrder = 2
+    end
+  end
+  object btnAjustesWiFi: TButton
+    Align = Top
+    Margins.Left = 16.000000000000000000
+    Margins.Right = 16.000000000000000000
+    Margins.Top = 6.000000000000000000
+    Margins.Bottom = 6.000000000000000000
+    Size.Width = 360.000000000000000000
+    Size.Height = 50.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 3
+    TextSettings.Font.Size = 16.000000000000000000
+    TextSettings.Font.Style = [fsBold]
+    Text = 'Abrir ajustes Wi-Fi'
+    OnClick = btnAjustesWiFiClick
+  end
+  object btnEscanear: TButton
+    Align = Top
+    Margins.Left = 16.000000000000000000
+    Margins.Right = 16.000000000000000000
+    Margins.Top = 0.000000000000000000
+    Margins.Bottom = 6.000000000000000000
+    Size.Width = 360.000000000000000000
+    Size.Height = 50.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 4
+    TextSettings.Font.Size = 16.000000000000000000
+    TextSettings.Font.Style = [fsBold]
+    Text = 'Buscar redes'
+    OnClick = btnEscanearClick
+  end
+  object rectLista: TRectangle
+    Align = Top
+    Margins.Left = 16.000000000000000000
+    Margins.Right = 16.000000000000000000
+    Margins.Top = 6.000000000000000000
+    Margins.Bottom = 6.000000000000000000
+    Fill.Color = xFFFFFFFF
+    Stroke.Kind = None
+    XRadius = 14.000000000000000000
+    YRadius = 14.000000000000000000
+    Size.Width = 360.000000000000000000
+    Size.Height = 150.000000000000000000
+    Size.PlatformDefault = False
+    object ListBox1: TListBox
+      Align = Client
+      Margins.Left = 8.000000000000000000
+      Margins.Right = 8.000000000000000000
+      Margins.Top = 8.000000000000000000
+      Margins.Bottom = 8.000000000000000000
+      Size.Width = 312.000000000000000000
+      Size.Height = 134.000000000000000000
+      Size.PlatformDefault = False
+      TabOrder = 5
+      DisableFocusEffect = True
+      ItemHeight = 44.000000000000000000
+      OnItemClick = ListBox1ItemClick
+      DefaultItemStyles.ItemStyle = ''
+      DefaultItemStyles.GroupHeaderStyle = ''
+      DefaultItemStyles.GroupFooterStyle = ''
+      Viewport.Width = 308.000000000000000000
+      Viewport.Height = 130.000000000000000000
+    end
+  end
+  object lRedSel: TLabel
+    Align = Top
+    Margins.Left = 16.000000000000000000
+    Margins.Right = 16.000000000000000000
+    Margins.Top = 2.000000000000000000
+    Size.Width = 328.000000000000000000
+    Size.Height = 24.000000000000000000
+    Size.PlatformDefault = False
+    TextSettings.Font.Size = 14.000000000000000000
+    TextSettings.Font.Style = [fsBold]
+    TextSettings.FontColor = xFF1C2B33
+    TextSettings.HorzAlign = Leading
+    Text = 'Red: (ninguna)'
+    TabOrder = 6
+  end
+  object edtSSID: TEdit
+    Touch.InteractiveGestures = [LongTap, DoubleTap]
+    Align = Top
+    Margins.Left = 16.000000000000000000
+    Margins.Right = 16.000000000000000000
+    Margins.Top = 4.000000000000000000
+    Margins.Bottom = 6.000000000000000000
+    Size.Width = 328.000000000000000000
+    Size.Height = 44.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 7
+    TextSettings.Font.Size = 15.000000000000000000
+    TextPrompt = 'O escribe el nombre de la red (SSID)'
+  end
+  object lpass: TLabel
+    Align = Top
+    Margins.Left = 16.000000000000000000
+    Margins.Right = 16.000000000000000000
+    Size.Width = 328.000000000000000000
+    Size.Height = 22.000000000000000000
+    Size.PlatformDefault = False
+    TextSettings.Font.Size = 13.000000000000000000
+    TextSettings.Font.Style = [fsBold]
+    TextSettings.FontColor = xFF6B7A85
+    TextSettings.HorzAlign = Leading
+    Text = 'CONTRASEÑA'
+    TabOrder = 8
+  end
+  object edtClave: TEdit
+    Touch.InteractiveGestures = [LongTap, DoubleTap]
+    Align = Top
+    Margins.Left = 16.000000000000000000
+    Margins.Right = 16.000000000000000000
+    Margins.Top = 4.000000000000000000
+    Margins.Bottom = 6.000000000000000000
+    Size.Width = 328.000000000000000000
+    Size.Height = 44.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 9
+    TextSettings.Font.Size = 15.000000000000000000
+    TextPrompt = 'Contraseña de la red Wi-Fi'
+  end
+  object btnConectar: TButton
+    Align = Top
+    Margins.Left = 16.000000000000000000
+    Margins.Right = 16.000000000000000000
+    Margins.Top = 6.000000000000000000
+    Margins.Bottom = 6.000000000000000000
+    Size.Width = 360.000000000000000000
+    Size.Height = 54.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 10
+    TextSettings.Font.Size = 17.000000000000000000
+    TextSettings.Font.Style = [fsBold]
+    Text = 'CONECTAR'
+    OnClick = btnConectarClick
+  end
+  object btnOlvidarESP: TButton
+    Align = Top
+    Margins.Left = 16.000000000000000000
+    Margins.Right = 16.000000000000000000
+    Margins.Top = 0.000000000000000000
+    Margins.Bottom = 6.000000000000000000
+    Size.Width = 360.000000000000000000
+    Size.Height = 42.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 11
+    TextSettings.Font.Size = 14.000000000000000000
+    Text = 'Olvidar red en el ESP32'
+    OnClick = btnOlvidarESPClick
+  end
+  object btnRegresar: TButton
+    Align = Top
+    Margins.Left = 16.000000000000000000
+    Margins.Right = 16.000000000000000000
+    Margins.Top = 0.000000000000000000
+    Margins.Bottom = 6.000000000000000000
+    Size.Width = 360.000000000000000000
+    Size.Height = 48.000000000000000000
+    Size.PlatformDefault = False
+    TabOrder = 12
+    TextSettings.Font.Size = 15.000000000000000000
+    Text = 'REGRESAR'
+    OnClick = btnRegresarClick
+  end
+  object lblNota: TLabel
+    Align = Top
+    Margins.Left = 16.000000000000000000
+    Margins.Right = 16.000000000000000000
+    Margins.Top = 2.000000000000000000
+    Margins.Bottom = 12.000000000000000000
+    Size.Width = 328.000000000000000000
+    Size.Height = 34.000000000000000000
+    Size.PlatformDefault = False
+    TextSettings.Font.Size = 12.000000000000000000
+    TextSettings.FontColor = xFF6B7A85
+    TextSettings.HorzAlign = Center
+    TextSettings.WordWrap = True
+    Text = 'La clave no se guarda en la app: solo se envía al ESP32.'
+    TabOrder = 13
+  end
+end

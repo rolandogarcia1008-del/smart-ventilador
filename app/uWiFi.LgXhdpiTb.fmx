@@ -1,0 +1,12 @@
+inherited frmWiFi_LgXhdpiTb: TfrmWiFi_LgXhdpiTb
+  ClientHeight = 780
+  ClientWidth = 480
+  DesignerMasterStyle = 0
+  inherited btnOlvidarESP: TButton
+    OnClick = btnOlvidarESPClick
+  end
+  inherited btnRegresar: TButton
+    OnClick = btnRegresarClick
+    OnDblClick = nil
+  end
+end
